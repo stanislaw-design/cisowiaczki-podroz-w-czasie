@@ -374,7 +374,7 @@
     function show() {
       const review = step === toys.length;
       const [file, name] = review ? [] : toys[step];
-      room("1976", review ? image("symbole/wieza-z-klockow", "toy-hero")
+      room("1976", review ? ""
         : `<div class="toy-swipe">${image("zabawki-1976/" + file, "toy-hero", name)}</div>`);
       if (!review) {
         const zone = scene.querySelector(".toy-swipe");
