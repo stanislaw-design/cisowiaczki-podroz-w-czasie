@@ -2,12 +2,12 @@ window.opowiescCisowiaczkow = {
   drzwi: {
     "1976": { znak: "zebatka", nazwaZnaku: "Zębatka", wskazowka: "Poszukaj drzwi z zębatką. Tuż obok znajdziesz hasło." },
     "2026": { znak: "otwarta-ksiazka", nazwaZnaku: "Otwarta książka", wskazowka: "Poszukaj drzwi z otwartą książką. Obok jest hasło do teraźniejszości." },
-    "2076": { znak: "rakieta", nazwaZnaku: "Rakieta", wskazowka: "Poszukaj drzwi z rakietą. Hasło obok nich uruchomi podróż do przyszłości." }
+    "2040": { znak: "rakieta", nazwaZnaku: "Rakieta", wskazowka: "Poszukaj drzwi z rakietą. Hasło obok nich uruchomi podróż do przyszłości." }
   },
   wprowadzenie: [
     ["Profesor Czasik", "Witaj w Cisowiaczkach! Tu, przy Kcyńskiej 6, świętujemy pięćdziesiąte urodziny przedszkola. Wyobraź sobie, ile dzieci bawiło się tu przed tobą!", "z-kronika"],
     ["Kuba", "A skąd wiemy, jak tu wtedy było?"],
-    ["Profesor Czasik", "Z kroniki. Zapisano w niej, że przedszkole otwarto w 1976 roku. Ale mam pomysł. Zajrzymy tam na własne oczy!", "z-kronika"],
+    ["Profesor Czasik", "Z kroniki. Zapisano w niej pierwsze dni przedszkola. Ale mam pomysł. Zajrzymy tam na własne oczy!", "z-kronika"],
     ["Ola", "Tym czymś za tobą?", "ola-wskazuje"],
     ["Profesor Czasik", "Tym czymś za mną. Potrzebujemy tylko hasła. Poszukaj drzwi z zębatką!", "wskazuje"]
   ],
@@ -24,12 +24,12 @@ window.opowiescCisowiaczkow = {
     ["Kuba", "To znajdźmy pary!", "kuba-z-karta"]
   ],
   pytanieKuby: [
-    ["Kuba", "Profesorze, a jak będzie wyglądało nasze przedszkole za następnych pięćdziesiąt lat?", "kuba-z-karta"],
-    ["Profesor Czasik", "Za pięćdziesiąt lat? Przekonajmy się! Poszukaj drzwi z rakietą. Z hasłem polecimy do 2076 roku.", "wskazuje"]
+    ["Kuba", "Profesorze, a jak będzie wyglądało nasze przedszkole w przyszłości?", "kuba-z-karta"],
+    ["Profesor Czasik", "Przekonajmy się! Poszukaj drzwi z rakietą. Tam jest hasło, które uruchomi wehikuł.", "wskazuje"]
   ],
   przyszlosc: [
     ["Kuba", "Ale ma skrzydła! A gdzie są pozostałe zabawki?"],
-    ["Profesor Czasik", "Niektórych jeszcze nikt nie wymyślił. Teraz jest twój czas. Zaprojektuj zabawkę dla dzieci z 2076 roku. Jak wygląda? Co potrafi?", "wskazuje"],
+    ["Profesor Czasik", "Niektórych jeszcze nikt nie wymyślił. Teraz jest twój czas. Zaprojektuj zabawkę dla dzieci, które będą tu chodzić w przyszłości. Jak wygląda? Co potrafi?", "wskazuje"],
     ["Profesor Czasik", "Narysuj ją i wrzuć projekt do pudełka. Zabiorę go wehikułem i dopilnuję, żeby konstruktorzy przyszłości wiedzieli, jak ją zbudować.", "z-kronika"]
   ],
   zabawki: [

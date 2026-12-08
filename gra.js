@@ -9,14 +9,15 @@
   const timeline = document.querySelector("#timeline");
   const announcement = document.querySelector("#announcement");
   const timeTransition = document.querySelector("#time-transition");
-  const years = ["1976", "2026", "2076"];
+  const years = ["1976", "2026", "2040"];
   const backgrounds = {
     "1976": "tla/sala-1976",
     "2026": "tla/sala-2026",
-    "2076": "tla/pracownia-2076"
+    "2040": "tla/pracownia-2076"
   };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const visited = new Set();
+  const discovered = new Set();
 
   const escape = value => String(value).replace(/[&<>"']/g, char =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -68,11 +69,12 @@
 
   function setView(name, year) {
     game.dataset.screen = name;
-    game.dataset.year = year;
+    game.dataset.year = discovered.has(year) ? year : "start";
     timeline.innerHTML = years.map(item => {
       const current = item === year ? ' aria-current="step"' : "";
       const complete = visited.has(item) ? ' class="visited"' : "";
-      return `<li${current}${complete}><span class="lamp"></span><span>${item}</span></li>`;
+      const label = discovered.has(item) ? item : '<span aria-label="Nieodkryty przystanek">?</span>';
+      return `<li${current}${complete}><span class="lamp" aria-hidden="true"></span><span>${label}</span></li>`;
     }).join("");
     if (window.scrollY > 0) window.scrollTo(0, 0);
   }
@@ -110,6 +112,7 @@
 
   function opening() {
     visited.clear();
+    discovered.clear();
     setView("start", "start");
     room("2026",
       image("rekwizyty/girlanda", "girlanda") +
@@ -118,8 +121,7 @@
     setPanel(chapter("50 lat przedszkola nr 32") +
       '<h1 tabindex="-1">Podróż<br>w czasie<span>.</span></h1>' +
       '<p class="lead">Profesor Czasik znalazł sposób, by zajrzeć do pierwszych Cisowiaczków. Pomożesz mu uruchomić wehikuł?</p>' +
-      button("Rozpocznij podróż", "start") +
-      (settings.trybTestowy ? '<p class="quiet">Wersja testowa</p>' : ""), false);
+      button("Rozpocznij podróż", "start"), false);
     selectAction(panel, "start", () => dialogue("start", story.wprowadzenie.slice(0, 2), "Pokaż kronikę", chronicle));
   }
 
@@ -162,7 +164,7 @@
       const [speaker, copy, pose = "neutralny"] = lines[step];
       const openingScene = year === "start"
         ? image("rekwizyty/girlanda", "girlanda") + image("wehikul/korpus", "opening-machine") : "";
-      const futureToy = year === "2076" ? image("zabawki-2076/skrzydlaty-konik", "flying-toy") : "";
+      const futureToy = year === "2040" ? image("zabawki-2076/skrzydlaty-konik", "flying-toy") : "";
       room(year, openingScene + futureToy + cast(pose));
       const last = step === lines.length - 1;
       setPanel(chapter(year === "start" ? "Jubileusz Cisowiaczków" : year) +
@@ -183,21 +185,17 @@
     const door = story.drzwi[year];
     setView("gate", year);
     const previous = year === "2026" ? "1976" : "2026";
-    const extra = year === "2026"
-      ? image("symbole/wieza-z-klockow", "victory-tower")
-      : image("postacie/profesor/wskazuje", "character professor");
-    room(previous, extra + `<div class="door-token">${image("symbole/" + door.znak, "", door.nazwaZnaku)}</div>`);
-    setPanel(chapter("Hasło do roku " + year) + heading("Znajdź właściwe drzwi") +
+    room(previous, image("postacie/profesor/wskazuje", "character professor") +
+      `<div class="door-token">${image("symbole/" + door.znak, "", door.nazwaZnaku)}</div>`);
+    setPanel(chapter("Hasło do wehikułu") + heading("Znajdź właściwe drzwi") +
       `<p class="lead">${door.wskazowka}</p>
       <form id="password-form" novalidate>
         <label class="field-label" for="password">Hasło z drzwi</label>
-        <input id="password" name="password" class="field" type="text" autocomplete="off"
-          autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="password-error">
+        <input id="password" name="password" class="field" type="text" inputmode="numeric" autocomplete="off"
+          spellcheck="false" maxlength="12" aria-describedby="password-error">
         <p id="password-error" class="feedback" role="status"></p>
         <button class="button" type="submit">Odblokuj wehikuł</button>
-      </form>` +
-      (settings.trybTestowy
-        ? `<p class="testing">Hasło testowe <strong>${escape(settings.haslaDrzwi[year])}</strong></p>` : ""));
+      </form>`);
     const form = panel.querySelector("form");
     const field = form.querySelector("input");
     const error = form.querySelector(".feedback");
@@ -208,6 +206,7 @@
     form.addEventListener("submit", event => {
       event.preventDefault();
       if (normalize(field.value) === normalize(settings.haslaDrzwi[year])) {
+        discovered.add(year);
         travel(year);
         return;
       }
@@ -293,7 +292,7 @@
       if (previousPosition) scene.querySelector(".dial").style.setProperty("--dial-start", previousPosition);
       const line = year === "1976"
         ? "Ola: „Profesorze, czy my trafiliśmy na pole?” Profesor: „Prawie! Kiedyś rosła tu pszenica. W 1976 roku otwarto w tym miejscu przedszkole. Zobaczmy je z bliska!”"
-        : year === "2076" ? "Profesor: „Gotowe. Ciekawe, co zastaniemy po drugiej stronie!”"
+        : year === "2040" ? "Profesor: „Gotowe. Ciekawe, co zastaniemy po drugiej stronie!”"
           : "Profesor: „Gotowe. Wracamy do dzisiejszych Cisowiaczków!”";
       setPanel(chapter("Nastawiono " + year) +
         heading(year === "1976" ? "Kłosy za oknem" : "Wehikuł gotowy") +
@@ -353,6 +352,28 @@
     let editingReview = false;
     setView("toys", "1976");
 
+    setPanel(chapter("") + heading("") + '<p class="lead"></p>' +
+      `<form id="toy-form" novalidate>
+        <div class="letter-entry">
+          <label class="field-label" for="toy-letter">Litera z etykiety</label>
+          <input id="toy-letter" class="field letter-field" type="text" inputmode="text"
+            autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <p class="feedback" role="status"></p>
+        <div class="slot-row"></div>
+        <div class="dialog-actions">
+          ${button("Wstecz", "back", "secondary")}
+          <button class="button" type="submit"></button>
+        </div>
+      </form>`, false);
+    const form = panel.querySelector("#toy-form");
+    const input = form.querySelector("#toy-letter");
+    const title = panel.querySelector("h2");
+    const instruction = panel.querySelector(".lead");
+    const feedback = form.querySelector(".feedback");
+    const back = form.querySelector("[data-action='back']");
+    const submit = form.querySelector("button[type='submit']");
+
     function slots() {
       return `<div class="letter-slots" style="--toy-count: ${toys.length}" aria-label="Zebrane litery">` + letters.map((letter, index) =>
         `<button type="button" data-letter-index="${index}" aria-label="Zabawka ${index + 1}, ${letter || "brak litery"}"${step === index ? ' aria-current="step"' : ""}>${letter || "·"}</button>`
@@ -366,14 +387,15 @@
         item.addEventListener("click", () => {
           if (step === toys.length) editingReview = true;
           step = Number(item.dataset.letterIndex);
-          show();
+          show("input");
         });
       });
     }
 
-    function show() {
+    function show(focus = "heading") {
       const review = step === toys.length;
       const [file, name] = review ? [] : toys[step];
+      if (review) editingReview = false;
       room("1976", review ? ""
         : `<div class="toy-swipe">${image("zabawki-1976/" + file, "toy-hero", name)}</div>`);
       if (!review) {
@@ -391,49 +413,68 @@
           }
         });
       }
-      setPanel(chapter(review ? "1976 · Rozwiązanie" : `1976 · Zabawka ${step + 1} z ${toys.length}`) +
-        heading(review ? "Ułóż hasło z liter" : name) +
-        `<p class="lead">${review ? "Sprawdź litery w kolejności obrazków. Dotknij pola, żeby wrócić do zabawki."
-          : "Znajdź zabawkę i wpisz literę z etykiety. Obrazki możesz przesuwać palcem."}</p>` +
-        '<form id="toy-form" novalidate>' +
-        (review ? '<p class="feedback" role="status"></p>' :
-          `<label class="field-label" for="toy-letter">Litera z etykiety</label>
-            <input id="toy-letter" class="field letter-field" type="text" value="${letters[step]}"
-              autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="2">`) +
-        '<div class="slot-row"></div><div class="dialog-actions">' +
-        (step > 0 ? button("Wstecz", "back", "secondary") : "") +
-        `<button class="button" type="submit">${review ? "Sprawdź hasło" : editingReview ? "Wróć do liter" : step === toys.length - 1 ? "Zobacz litery" : "Dalej"}</button></div></form>`);
+      panel.querySelector(".eyebrow").textContent = review ? "Sprawdzanie liter" : `Zabawka ${step + 1} z ${toys.length}`;
+      title.textContent = review ? "Ułóż hasło z liter" : name;
+      instruction.textContent = review
+        ? "Sprawdź kolejność liter. Dotknij pola, jeśli chcesz poprawić literę."
+        : "Znajdź zabawkę i wpisz literę z etykiety. Gra od razu pokaże następną.";
+      form.querySelector(".letter-entry").hidden = review;
+      input.value = review ? "" : letters[step];
+      feedback.textContent = "";
+      back.hidden = step === 0;
+      submit.textContent = review ? "Sprawdź hasło" : editingReview ? "Wróć do liter"
+        : step === toys.length - 1 ? "Zobacz litery" : "Dalej";
       renderSlots();
-      if (step > 0) selectAction(panel, "back", () => { step -= 1; show(); });
-      const input = panel.querySelector("#toy-letter");
-      if (input) input.addEventListener("input", () => {
-        const typed = normalize(input.value).match(/\p{L}/gu) || [];
-        input.value = letters[step] = typed.at(-1) || "";
-        renderSlots();
-      });
-      panel.querySelector("form").addEventListener("submit", event => {
-        event.preventDefault();
-        if (!review) {
-          step = editingReview ? toys.length : step + 1;
-          editingReview = false;
-          show();
-          return;
-        }
-        if (toys.every((toy, index) => toy[2] === letters[index])) {
-          visited.add("1976");
-          setView("solved", "1976");
-          room("1976", image("symbole/wieza-z-klockow", "victory-tower"));
-          setPanel(chapter("1976 · Zagadka rozwiązana") + heading("Brawo! Mamy wszystkie litery") +
-            '<p class="lead">Profesor: „Teraz czas zobaczyć, w co bawią się Cisowiaczki dzisiaj. Poszukaj drzwi z otwartą książką.”</p>' +
-            button("Szukamy książki", "continue"));
-          selectAction(panel, "continue", () => gate("2026"));
-          return;
-        }
-        panel.querySelector(".feedback").textContent = letters.includes("")
-          ? "Brakuje liter. Dotknij pustego pola, żeby wrócić do tej zabawki."
-          : "Spróbuj jeszcze raz. Sprawdź litery na etykietach i kolejność obrazków.";
-      });
+      if (review || focus === "heading") title.focus({ preventScroll: true });
+      else if (focus === "input") input.focus();
+      if (!review && document.activeElement === input) input.select();
     }
+
+    function advance() {
+      step = editingReview ? toys.length : step + 1;
+      show(document.activeElement === input ? "keep" : "heading");
+    }
+
+    function readLetter() {
+      if (step === toys.length) return;
+      const letter = normalize(input.value).match(/\p{L}/gu)?.at(-1) || "";
+      input.value = letters[step] = letter;
+      if (letter) {
+        advance();
+        if (step < toys.length) announce(`Zapisano ${letter}. Kolejna zabawka: ${toys[step][1]}.`);
+      } else {
+        renderSlots();
+      }
+    }
+
+    input.addEventListener("input", event => { if (!event.isComposing) readLetter(); });
+    input.addEventListener("compositionend", () => {
+      const current = step;
+      window.setTimeout(() => {
+        if (step === current && input.value) readLetter();
+      }, 0);
+    });
+    back.addEventListener("click", () => { step -= 1; show(); });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (step < toys.length) {
+        advance();
+        return;
+      }
+      if (toys.every((toy, index) => toy[2] === letters[index])) {
+        visited.add("1976");
+        setView("solved", "1976");
+        room("1976", image("postacie/profesor/macha", "character professor"));
+        setPanel(chapter("Zagadka rozwiązana") + heading("Brawo! Mamy wszystkie litery") +
+          '<p class="lead">Profesor: „Teraz czas zobaczyć, w co bawią się Cisowiaczki dzisiaj. Poszukaj drzwi z otwartą książką.”</p>' +
+          button("Szukamy książki", "continue"));
+        selectAction(panel, "continue", () => gate("2026"));
+        return;
+      }
+      feedback.textContent = letters.includes("")
+        ? "Brakuje liter. Dotknij pustego pola, żeby wrócić do tej zabawki."
+        : "Spróbuj jeszcze raz. Sprawdź litery na etykietach i kolejność obrazków.";
+    });
     show();
   }
 
@@ -490,7 +531,7 @@
           setView("memory", "2026");
           const footer = panel.querySelector("#memory-next");
           footer.innerHTML = button("Posłuchaj pytania Kuby", "continue");
-          selectAction(footer, "continue", () => dialogue("2026", story.pytanieKuby, "Szukamy rakiety", () => gate("2076")));
+          selectAction(footer, "continue", () => dialogue("2026", story.pytanieKuby, "Szukamy rakiety", () => gate("2040")));
           footer.querySelector("button").focus();
         }
       } else {
@@ -507,26 +548,26 @@
   }
 
   function drawing() {
-    setView("drawing", "2076");
-    room("2076", image("rekwizyty/pudelko", "drawing-box") +
+    setView("drawing", "2040");
+    room("2040", image("rekwizyty/pudelko", "drawing-box") +
       image("rekwizyty/kartki-i-kredki", "drawing-paper") +
       image("zabawki-2076/skrzydlaty-konik", "flying-toy"));
-    setPanel(chapter("2076 · Pracownia wynalazków") + heading("Teraz twój czas") +
-      '<ol class="drawing-steps"><li>Weź kartkę i kredki.</li><li>Narysuj zabawkę. Pokaż, co potrafi.</li><li>Wrzuć rysunek do pudełka „Zabawki z 2076”.</li></ol>' +
+    setPanel(chapter("2040 · Pracownia wynalazków") + heading("Teraz twój czas") +
+      '<ol class="drawing-steps"><li>Weź kartkę i kredki.</li><li>Narysuj zabawkę. Pokaż, co potrafi.</li><li>Wrzuć rysunek do pudełka „Zabawki z przyszłości”.</li></ol>' +
       button("Rysunek w pudełku", "done"));
     selectAction(panel, "done", finale);
   }
 
   function finale() {
-    visited.add("2076");
-    setView("finale", "2076");
-    room("2076", image("postacie/profesor/macha", "character professor finale-professor") +
+    visited.add("2040");
+    setView("finale", "2040");
+    room("2040", image("postacie/profesor/macha", "character professor finale-professor") +
       image("symbole/koperta", "final-envelope") +
       image("zabawki-2076/latajacy-zolw", "invention one") +
       image("zabawki-2076/robot-z-kwiatem", "invention two") +
       image("zabawki-2076/gwiazda-na-kolkach", "invention three"));
-    setPanel(chapter("Koniec podróży · 1976 / 2026 / 2076") + heading("Projekt przyjęty!") +
-      '<p class="lead">Profesor: „Dziękuję za podróż! Ciekawe, które dziecko w 2076 roku będzie się bawić twoją zabawką?”</p>' +
+    setPanel(chapter("Koniec podróży") + heading("Projekt przyjęty!") +
+      '<p class="lead">Profesor: „Dziękuję za podróż! Ciekawe, kto w przyszłości będzie się bawić twoją zabawką?”</p>' +
       button("Zagraj od początku", "restart", "secondary"));
     selectAction(panel, "restart", () => {
       opening();

@@ -219,17 +219,6 @@ h2 { font-size: clamp(1.85rem, 7.9vw, 2.55rem); line-height: 1.01; letter-spacin
 }
 .door-token img { width: 69%; max-height: 80%; object-fit: contain; }
 .game[data-screen="gate"] .professor { left: 9%; width: 49%; }
-.victory-tower {
-  position: absolute;
-  inset: auto 34% 8%;
-  height: 82%;
-  width: 41%;
-  object-fit: contain;
-  object-position: bottom;
-  filter: drop-shadow(0 12px 13px #2b1d2660);
-  animation: rise .52s both;
-}
-.game[data-screen="gate"] .victory-tower { left: 11%; width: 29%; }
 
 .machine {
   position: absolute;
@@ -413,7 +402,7 @@ h2 { font-size: clamp(1.85rem, 7.9vw, 2.55rem); line-height: 1.01; letter-spacin
 .memory-card.matched .card-front { border: 2px solid #4b846b; background: #eef4e4; animation: pair-in .36s var(--ease-out); }
 #memory-next:not(:empty) { margin-top: 11px; }
 
-.game[data-year="2076"] .panel { background: linear-gradient(155deg, #fbf0ff, #f1e1ee 65%, #f7e6d4); }
+.game[data-year="2040"] .panel { background: linear-gradient(155deg, #fbf0ff, #f1e1ee 65%, #f7e6d4); }
 .flying-toy {
   position: absolute;
   z-index: 3;
