@@ -344,9 +344,11 @@ h2 { font-size: clamp(1.85rem, 7.9vw, 2.55rem); line-height: 1.01; letter-spacin
 }
 .toy-swipe:active { cursor: grabbing; }
 .toy-swipe .toy-hero { translate: var(--toy-offset, 0px) 0; }
-.game[data-screen="toys"] .scene-shade { background: #3c261928; }
+.game[data-screen="toys"] .scene-shade {
+  background: radial-gradient(ellipse at center, #f8e6bf50, #30211965);
+}
 .letter-field { width: 68px; text-align: center; font-weight: 800; text-transform: uppercase; }
-.letter-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 10px 0 12px; }
+.letter-slots { display: grid; grid-template-columns: repeat(var(--toy-count), minmax(0, 1fr)); gap: 6px; margin: 10px 0 12px; }
 .letter-slots button {
   min-height: 43px;
   padding: 4px;

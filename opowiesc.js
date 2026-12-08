@@ -12,10 +12,10 @@ window.opowiescCisowiaczkow = {
     ["Profesor Czasik", "Tym czymś za mną. Potrzebujemy tylko hasła. Poszukaj drzwi z zębatką!", "wskazuje"]
   ],
   przeszlosc: [
-    ["Kuba", "A co można zrobić z takiego bączka?", "kuba-kreci-baczkiem"],
-    ["Profesor Czasik", "Zakręcić nim i zobaczyć, jak długo się utrzyma. A z klocków?", "neutralny"],
-    ["Ola", "Zbudować wieżę. Albo garaż!"],
-    ["Profesor Czasik", "Albo całe przedszkole! Teraz twoja kolej. Pokażę zabawkę, a ty znajdź taką samą w sali. Przy każdej czeka jedna litera.", "wskazuje"]
+    ["Kuba", "A co można zrobić z takiego bączka?"],
+    ["Profesor Czasik", "Zakręcić nim i zobaczyć, jak długo się utrzyma. A co można zrobić z cymbałkami?", "neutralny"],
+    ["Ola", "Zagrać piosenkę. Albo wymyślić własną!"],
+    ["Profesor Czasik", "Teraz twoja kolej. Pokażę ci zabawkę ze zdjęcia, a ty znajdź ją w sali. Przy każdej czeka jedna litera.", "wskazuje"]
   ],
   terazniejszosc: [
     ["Ola", "Tu jest nasz ogród! A tu stolik, przy którym robimy doświadczenia.", "ola-wskazuje"],
@@ -33,12 +33,12 @@ window.opowiescCisowiaczkow = {
     ["Profesor Czasik", "Narysuj ją i wrzuć projekt do pudełka. Zabiorę go wehikułem i dopilnuję, żeby konstruktorzy przyszłości wiedzieli, jak ją zbudować.", "z-kronika"]
   ],
   zabawki: [
-    ["01-konik", "Drewniany konik", "K"],
-    ["02-baczek", "Bączek", "L"],
-    ["03-lalka", "Szmaciana lalka", "O"],
-    ["04-pociag", "Drewniany pociąg", "C"],
-    ["05-mis", "Miś", "K"],
-    ["06-klocki", "Klocki", "I"]
+    ["01-konik-foto", "Drewniany konik", "K"],
+    ["02-baczek-foto", "Bączek", "L"],
+    ["03-lalka-z-wloczki", "Lalka z włóczki", "O"],
+    ["04-wozek-z-lalka", "Wiklinowy wózek z lalką", "C"],
+    ["05-cymbalki", "Cymbałki", "K"],
+    ["06-lalka-w-bialej-sukience", "Lalka w białej sukience", "I"]
   ],
   pary: [
     ["ogrod", "Ogród"],

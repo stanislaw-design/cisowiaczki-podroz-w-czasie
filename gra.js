@@ -354,7 +354,7 @@
     setView("toys", "1976");
 
     function slots() {
-      return '<div class="letter-slots" aria-label="Zebrane litery">' + letters.map((letter, index) =>
+      return `<div class="letter-slots" style="--toy-count: ${toys.length}" aria-label="Zebrane litery">` + letters.map((letter, index) =>
         `<button type="button" data-letter-index="${index}" aria-label="Zabawka ${index + 1}, ${letter || "brak litery"}"${step === index ? ' aria-current="step"' : ""}>${letter || "·"}</button>`
       ).join("") + '</div>';
     }
@@ -374,7 +374,7 @@
     function show() {
       const review = step === toys.length;
       const [file, name] = review ? [] : toys[step];
-      room("1976", review ? image("zabawki-1976/06-klocki", "toy-hero")
+      room("1976", review ? image("symbole/wieza-z-klockow", "toy-hero")
         : `<div class="toy-swipe">${image("zabawki-1976/" + file, "toy-hero", name)}</div>`);
       if (!review) {
         const zone = scene.querySelector(".toy-swipe");
